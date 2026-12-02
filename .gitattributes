@@ -1,0 +1,9 @@
+# Normalise text files to LF in the repository
+* text=auto eol=lf
+
+# Binary files: never convert line endings
+*.pdf  binary
+*.png  binary
+*.docx binary
+*.doc  binary
+*.xlsx binary

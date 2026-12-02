@@ -1,0 +1,56 @@
+flowchart TB
+    USER(["QA engineer · uploads PRD"])
+
+    subgraph L1["1 · Presentation layer"]
+        direction LR
+        UI["Streamlit UI · ui/app.py<br/>PRD input · Requirements · Agent collaboration ·<br/>Coverage gaps · Final test cases · Memory"]
+        CLI["Typer CLI · taas<br/>analyze · demo · memory · report"]
+    end
+
+    subgraph L2["2 · Orchestration layer"]
+        ORC["Orchestrator · pipeline/orchestrator.py<br/>validate PRD → Agent 1 → Agent 2 → feedback rounds → final test cases"]
+    end
+
+    subgraph L3["3 · Agent layer"]
+        direction LR
+        A1["Agent 1 · Test-Generation<br/>extract requirements · write test cases<br/>apply lessons · fix gaps · merge duplicates"]
+        A2["Agent 2 · Coverage-Gap Analysis<br/>QA checklist review · duplicates<br/>ambiguity · clarification escalation"]
+        A1 -- "test cases" --> A2
+        A2 -- "gaps (feedback)" --> A1
+    end
+
+    subgraph L4["4 · Tool layer · ToolRegistry (every call traced)"]
+        direction LR
+        T1["document_reader<br/>PDF · DOCX · DOC · TXT"]
+        T2["requirement_extractor"]
+        T3["ambiguity_checker"]
+        T4["qa_techniques<br/>EP · BVA · validation<br/>error handling · security"]
+        T5["test_case_builder"]
+        T6["duplicate_detector"]
+        T7["exporter<br/>Excel · CSV · JSON"]
+    end
+
+    subgraph L5["5 · Memory & intelligence layer"]
+        direction LR
+        STM["Short-term memory<br/>session trace · agent handoffs"]
+        LTM[("Long-term memory · SQLite<br/>runs · requirements · gaps<br/>→ lessons · escalation · PRD diff")]
+        LLM["Claude LLM client<br/>optional · rule-based fallback"]
+    end
+
+    subgraph L6["6 · Storage"]
+        FS[("data/: memory DB · uploads · traces · reports")]
+    end
+
+    USER --> L1
+    L1 --> L2
+    L2 --> L3
+    L3 --> L4
+    L3 <--> L5
+    L2 --> L6
+
+    classDef agent fill:#fef9c3,stroke:#ca8a04,color:#0f172a
+    classDef mem fill:#ede9fe,stroke:#7c3aed,color:#0f172a
+    classDef tool fill:#e0f2fe,stroke:#0284c7,color:#0f172a
+    class A1,A2 agent
+    class STM,LTM,LLM mem
+    class T1,T2,T3,T4,T5,T6,T7 tool

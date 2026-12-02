@@ -1,0 +1,222 @@
+{
+  "run_id": 1,
+  "started_at": "2026-12-02T08:55:54.416+00:00",
+  "events": [
+    {
+      "ts": "2026-12-02T08:55:54.416+00:00",
+      "type": "log",
+      "agent": "Orchestrator",
+      "message": "Run 1: 'login_prd.docx' (mode=offline, long-term memory=on)"
+    },
+    {
+      "ts": "2026-12-02T08:55:54.457+00:00",
+      "type": "tool_call",
+      "agent": "TestGenerationAgent",
+      "tool": "extract_requirements",
+      "args": "{}",
+      "result": "{\"requirements\": 12, \"ids\": [\"REQ-001\", \"REQ-002\", \"REQ-003\", \"REQ-004\", \"REQ-005\", \"REQ-006\", \"REQ-007\", \"REQ-008\", \"REQ-009\", \"NFR-001\", \"NFR-002\", \"NFR-003\"], \"document_clarifications\": 1}",
+      "ok": true,
+      "ms": 41.5
+    },
+    {
+      "ts": "2026-12-02T08:55:54.457+00:00",
+      "type": "log",
+      "agent": "TestGenerationAgent",
+      "message": "Extracted 12 requirements (9 functional, 3 non-functional): {'Clear': 11, 'Testable with assumptions': 0, 'Needs clarification': 1} [rules]",
+      "requirements": [
+        "REQ-001 [Functional] Login page",
+        "REQ-002 [Functional] Required fields",
+        "REQ-003 [Functional] Email format",
+        "REQ-004 [Functional] Successful login",
+        "REQ-005 [Functional] Invalid credentials",
+        "REQ-006 [Functional] Locked account",
+        "REQ-007 [Functional] Protected access",
+        "REQ-008 [Functional] Post-logout access",
+        "REQ-009 [Functional] Repeated failures",
+        "NFR-001 [Non-functional] Performance",
+        "NFR-002 [Non-functional] Accessibility",
+        "NFR-003 [Non-functional] Usability"
+      ]
+    },
+    {
+      "ts": "2026-12-02T08:55:54.457+00:00",
+      "type": "tool_call",
+      "agent": "TestGenerationAgent",
+      "tool": "query_memory",
+      "args": "{}",
+      "result": "{\"lessons\": {}}",
+      "ok": true,
+      "ms": 0.2
+    },
+    {
+      "ts": "2026-12-02T08:55:54.470+00:00",
+      "type": "tool_call",
+      "agent": "TestGenerationAgent",
+      "tool": "build_test_cases",
+      "args": "{\"lessons\": []}",
+      "result": "{\"test_cases\": 12}",
+      "ok": true,
+      "ms": 11.1
+    },
+    {
+      "ts": "2026-12-02T08:55:54.470+00:00",
+      "type": "log",
+      "agent": "TestGenerationAgent",
+      "message": "Round 1: generated 12 test cases {'Positive': 2, 'Validation': 2, 'Negative': 3, 'Security': 3, 'Performance': 1, 'Accessibility': 1}",
+      "plan": []
+    },
+    {
+      "ts": "2026-12-02T08:55:54.481+00:00",
+      "type": "tool_call",
+      "agent": "CoverageGapAgent",
+      "tool": "check_coverage",
+      "args": "{}",
+      "result": "{\"gaps\": 10}",
+      "ok": true,
+      "ms": 9.1
+    },
+    {
+      "ts": "2026-12-02T08:55:54.481+00:00",
+      "type": "tool_call",
+      "agent": "CoverageGapAgent",
+      "tool": "find_duplicates",
+      "args": "{}",
+      "result": "{\"duplicates\": 0}",
+      "ok": true,
+      "ms": 0.9
+    },
+    {
+      "ts": "2026-12-02T08:55:54.481+00:00",
+      "type": "tool_call",
+      "agent": "CoverageGapAgent",
+      "tool": "check_ambiguity",
+      "args": "{}",
+      "result": "{\"ambiguous_items\": 1}",
+      "ok": true,
+      "ms": 0.7
+    },
+    {
+      "ts": "2026-12-02T08:55:54.481+00:00",
+      "type": "tool_call",
+      "agent": "CoverageGapAgent",
+      "tool": "query_memory",
+      "args": "{}",
+      "result": "{\"unresolved_clarifications\": {}}",
+      "ok": true,
+      "ms": 0.2
+    },
+    {
+      "ts": "2026-12-02T08:55:54.481+00:00",
+      "type": "log",
+      "agent": "CoverageGapAgent",
+      "message": "Round 1 review: 11 gaps {'Missing validation': 4, 'Missing error handling': 3, 'Missing security': 2, 'Missing boundary': 1, 'Ambiguous requirement': 1}",
+      "decisions": [
+        "GAP-001 [Missing validation] REQ-002: Submit with Email address = '   ' (whitespace only)",
+        "GAP-002 [Missing validation] REQ-002: Submit with Password = '   ' (whitespace only)",
+        "GAP-003 [Missing error handling] REQ-002: Repeat 'Submit with every mandatory field empty' and check the exact message text, where it appears, and that nothing is saved or processed",
+        "GAP-004 [Missing validation] REQ-003: Email address without domain: asha.menon@",
+        "GAP-005 [Missing validation] REQ-003: Email address with a space: asha menon@cbu.example",
+        "GAP-006 [Missing error handling] REQ-003: Repeat 'Email address without @: asha.menon.cbu.example' and check the exact message text, where it appears, and that nothing is saved or processed",
+        "GAP-007 [Missing security] REQ-004: Email = ' OR '1'='1 ; Password = <script>alert(1)</script>",
+        "GAP-008 [Missing error handling] REQ-005: Repeat 'Registered email, wrong password' and check the exact message text, where it appears, and that nothing is saved or processed",
+        "GAP-009 [Missing security] REQ-007: Open a protected page with a modified / expired session token",
+        "GAP-010 [Missing boundary] REQ-009: 4 wrong passwords, then the correct password",
+        "GAP-011 [Ambiguous requirement] NFR-003: NFR-003 wording 'user-friendly' has no measurable pass/fail criterion"
+      ]
+    },
+    {
+      "ts": "2026-12-02T08:55:54.489+00:00",
+      "type": "handoff",
+      "from": "CoverageGapAgent",
+      "to": "TestGenerationAgent",
+      "payload": "{\"round\": 1, \"gaps\": [\"GAP-001 [Missing validation] REQ-002: Submit with Email address = '   ' (whitespace only)\", \"GAP-002 [Missing validation] REQ-002: Submit with Password = '   ' (whitespace only)\", \"GAP-003 [Missing error handling] REQ-002: Repeat 'Submit with every mandatory field empty' and check the exact message text, where it appears, and that nothing is saved or processed\", \"GAP-004 [Missing validation] REQ-003: Email address without domain: asha.menon@\", \"GAP-005 [Missing validation] REQ-003: Email address with a space: asha menon@cbu.example\", \"GAP-006 [Missing error handling] REQ-003: Repeat 'Email address without @: asha.menon.cbu.example' and check the exact message text, where it appears, and that nothing is saved or processed\", \"GAP-007 [Missing security] REQ-004: Email =... (+417 chars)"
+    },
+    {
+      "ts": "2026-12-02T08:55:54.500+00:00",
+      "type": "log",
+      "agent": "TestGenerationAgent",
+      "message": "Round 2: for Agent 2's gaps wrote 7 new test cases, updated 3 and merged 0 duplicates"
+    },
+    {
+      "ts": "2026-12-02T08:55:54.500+00:00",
+      "type": "handoff",
+      "from": "TestGenerationAgent",
+      "to": "CoverageGapAgent",
+      "payload": "{\"round\": 2, \"added\": 7, \"updated\": 3, \"merged\": 0, \"resolved\": [\"GAP-001 -> TC-002-02\", \"GAP-002 -> TC-002-03\", \"GAP-003 -> updated TC-002-01\", \"GAP-004 -> TC-003-02\", \"GAP-005 -> TC-003-03\", \"GAP-006 -> updated TC-003-01\", \"GAP-007 -> TC-004-02\", \"GAP-008 -> updated TC-005-01\", \"GAP-009 -> TC-007-02\", \"GAP-010 -> TC-009-02\"]}"
+    },
+    {
+      "ts": "2026-12-02T08:55:54.513+00:00",
+      "type": "tool_call",
+      "agent": "CoverageGapAgent",
+      "tool": "check_coverage",
+      "args": "{}",
+      "result": "{\"gaps\": 0}",
+      "ok": true,
+      "ms": 10.8
+    },
+    {
+      "ts": "2026-12-02T08:55:54.515+00:00",
+      "type": "tool_call",
+      "agent": "CoverageGapAgent",
+      "tool": "find_duplicates",
+      "args": "{}",
+      "result": "{\"duplicates\": 0}",
+      "ok": true,
+      "ms": 1.6
+    },
+    {
+      "ts": "2026-12-02T08:55:54.515+00:00",
+      "type": "log",
+      "agent": "CoverageGapAgent",
+      "message": "Round 2 review: 0 gaps {}",
+      "decisions": []
+    }
+  ],
+  "handoffs": [
+    {
+      "ts": "2026-12-02T08:55:54.489+00:00",
+      "type": "handoff",
+      "from": "CoverageGapAgent",
+      "to": "TestGenerationAgent",
+      "payload": {
+        "round": 1,
+        "gaps": [
+          "GAP-001 [Missing validation] REQ-002: Submit with Email address = '   ' (whitespace only)",
+          "GAP-002 [Missing validation] REQ-002: Submit with Password = '   ' (whitespace only)",
+          "GAP-003 [Missing error handling] REQ-002: Repeat 'Submit with every mandatory field empty' and check the exact message text, where it appears, and that nothing is saved or processed",
+          "GAP-004 [Missing validation] REQ-003: Email address without domain: asha.menon@",
+          "GAP-005 [Missing validation] REQ-003: Email address with a space: asha menon@cbu.example",
+          "GAP-006 [Missing error handling] REQ-003: Repeat 'Email address without @: asha.menon.cbu.example' and check the exact message text, where it appears, and that nothing is saved or processed",
+          "GAP-007 [Missing security] REQ-004: Email = ' OR '1'='1 ; Password = <script>alert(1)</script>",
+          "GAP-008 [Missing error handling] REQ-005: Repeat 'Registered email, wrong password' and check the exact message text, where it appears, and that nothing is saved or processed",
+          "GAP-009 [Missing security] REQ-007: Open a protected page with a modified / expired session token",
+          "GAP-010 [Missing boundary] REQ-009: 4 wrong passwords, then the correct password"
+        ]
+      }
+    },
+    {
+      "ts": "2026-12-02T08:55:54.500+00:00",
+      "type": "handoff",
+      "from": "TestGenerationAgent",
+      "to": "CoverageGapAgent",
+      "payload": {
+        "round": 2,
+        "added": 7,
+        "updated": 3,
+        "merged": 0,
+        "resolved": [
+          "GAP-001 -> TC-002-02",
+          "GAP-002 -> TC-002-03",
+          "GAP-003 -> updated TC-002-01",
+          "GAP-004 -> TC-003-02",
+          "GAP-005 -> TC-003-03",
+          "GAP-006 -> updated TC-003-01",
+          "GAP-007 -> TC-004-02",
+          "GAP-008 -> updated TC-005-01",
+          "GAP-009 -> TC-007-02",
+          "GAP-010 -> TC-009-02"
+        ]
+      }
+    }
+  ]
+}

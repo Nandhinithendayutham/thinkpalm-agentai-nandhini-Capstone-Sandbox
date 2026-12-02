@@ -1,0 +1,76 @@
+﻿{
+  "run_a": {
+    "id": 1,
+    "started_at": "2026-12-02T08:55:54+00:00",
+    "finished_at": "2026-12-02T08:55:54+00:00",
+    "prd_name": "login_prd.docx",
+    "prd_hash": "171ed8b8c6ed943a",
+    "mode": "offline",
+    "requirements": 12,
+    "initial_test_cases": 12,
+    "final_test_cases": 19,
+    "round1_gaps": 11,
+    "resolved_gaps": 10,
+    "open_gaps": 1,
+    "round1_coverage": 60.0,
+    "final_coverage": 100.0,
+    "lessons_applied": "[]"
+  },
+  "run_b": {
+    "id": 2,
+    "started_at": "2026-12-02T08:55:54+00:00",
+    "finished_at": "2026-12-02T08:55:54+00:00",
+    "prd_name": "login_prd.docx",
+    "prd_hash": "171ed8b8c6ed943a",
+    "mode": "offline",
+    "requirements": 12,
+    "initial_test_cases": 21,
+    "final_test_cases": 21,
+    "round1_gaps": 1,
+    "resolved_gaps": 0,
+    "open_gaps": 1,
+    "round1_coverage": 100.0,
+    "final_coverage": 100.0,
+    "lessons_applied": "[\"Missing boundary: apply boundary value analysis (Agent 2 found these in 1 earlier run(s))\", \"Missing error handling: apply error-message and failure handling checks (Agent 2 found these in 1 earlier run(s))\", \"Missing security: apply security checks (Agent 2 found these in 1 earlier run(s))\", \"Missing validation: apply per-field input validation (Agent 2 found these in 1 earlier run(s))\"]"
+  },
+  "agent1_first_pass_test_cases": [
+    12,
+    21
+  ],
+  "agent2_round1_gaps": [
+    11,
+    1
+  ],
+  "round1_coverage_pct": [
+    60.0,
+    100.0
+  ],
+  "gaps_by_category": {
+    "Ambiguous requirement": [
+      1,
+      1
+    ],
+    "Missing boundary": [
+      1,
+      0
+    ],
+    "Missing error handling": [
+      3,
+      0
+    ],
+    "Missing security": [
+      2,
+      0
+    ],
+    "Missing validation": [
+      4,
+      0
+    ]
+  },
+  "lessons_applied_in_b": [
+    "Missing boundary: apply boundary value analysis (Agent 2 found these in 1 earlier run(s))",
+    "Missing error handling: apply error-message and failure handling checks (Agent 2 found these in 1 earlier run(s))",
+    "Missing security: apply security checks (Agent 2 found these in 1 earlier run(s))",
+    "Missing validation: apply per-field input validation (Agent 2 found these in 1 earlier run(s))"
+  ]
+}

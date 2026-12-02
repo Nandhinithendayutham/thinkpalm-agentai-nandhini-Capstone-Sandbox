@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
+.env
+
+# Runtime artefacts: memory DB, uploaded PRDs, traces, reports
+# (copy evidence into docs/sample_outputs to commit it)
+data/
+logs/
+
+# Files exported by `taas analyze --export` into the project root
+/test_cases_run_*.*
+/analysis_run_*.json
+
+# IDE / OS / local tool settings
+.claude/settings.local.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taas-pipeline"
+version = "2.0.0"
+description = "CBU TAAS agentic QA: PRD -> Test-Generation Agent -> Coverage-Gap Agent -> consolidated test cases"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=1.0",
+    "pydantic>=2.5",
+    "pydantic-settings>=2.1",
+    "typer>=0.12",
+    "rich>=13.0",
+    "streamlit>=1.32",
+    "pandas>=2.0",
+    "openpyxl>=3.1",
+    "python-docx>=1.1",
+    "olefile>=0.46",
+    "pypdf>=4.0",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+taas = "taas_pipeline.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 125
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+# B008: Typer options in argument defaults are the framework's intended style.
+ignore = ["B008", "RUF001", "RUF003"]

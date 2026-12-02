@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: ruff check src tests ui requirements
+      - run: pytest
+      - name: CLI end-to-end (offline mode)
+        run: |
+          taas analyze requirements/login_prd.docx --offline --export xlsx --out test_cases.xlsx
+          taas demo requirements/cbu_telecom_prd.docx --runs 2 --offline
